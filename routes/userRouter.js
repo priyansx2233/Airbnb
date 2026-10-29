@@ -3,9 +3,10 @@ const path = require('path')
 
 const express = require('express');
 const userRouter = express.Router();
-const rootDir = require('../utils/pathUtil');
+const { registeredHomes, housePrice,houseLocation,houseRating } = require('./hostRouter');
 
 userRouter.get('/',(req,res,next)=>{
-    res.sendFile(path.join(rootDir,"views","home.html"))
+    console.log(registeredHomes)
+    res.render('home',{registeredHomes:registeredHomes,registeredPrice:housePrice,registeredLocation:houseLocation,registeredRating:houseRating});
 })
-module.exports = userRouter;
+module.exports = userRouter; 

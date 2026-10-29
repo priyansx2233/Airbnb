@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>airbnb-home</title>
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <header><h1>Welcome To Airbnb</h1></header>
+    <a href="/host/add-home">Enter your Home</a>
+    <h2>Here are Registered Homes: </h2>
+    <ul>
+        <%registeredHomes.forEach(home=>{%>
+        <li>
+            <p>HouseName:<%=home.houseName%></p>
+            <p>HouseAddress:<%=home.houseLocation%></p>
+            <p>HousePrice:<%=home.housePrice%> $</p>
+            <p>HouseRating:<%=home.houseRating%></p>
+            
+
+        </li>
+        <% }) %>
+    </ul>
+</body>
+</html>

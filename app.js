@@ -5,13 +5,19 @@ const path = require('path');
 const express = require('express');
 
 //LOCAL MODULES
-const hostRouter = require('./routes/hostRouter.js')
+const {hostRouter} = require('./routes/hostRouter.js')
 const userRouter = require('./routes/userRouter.js')
 const rootDir    = require('./utils/pathUtil.js')
 
 
 const app = express();
 app.use(express.urlencoded());
+app.set('view engine','ejs');
+app.set('views','views')
+
+app.get('/index.css',(req,res,next)=>{
+    res.sendFile(path.join(rootDir,'views','index.css'),next);
+})
 
 //MIDDLEWARES
 

@@ -9,8 +9,16 @@ hostRouter.get('/host/add-home',(req,res,next)=>{
     res.sendFile(path.join(rootDir,'views','addHome.html'));
 })
 
+const registeredHomes = [];
+
 hostRouter.post('/host/add-home',(req,res,next)=>{
     console.log(req.body);
+    registeredHomes.push({houseName:req.body.houseName,housePrice:req.body.housePrice,houseLocation:req.body.houseLocation,houseRating:req.body.houseRating});
     res.sendFile(path.join(rootDir,'views','homeAdded.html'));
 })
-module.exports = hostRouter;
+
+exports.hostRouter = hostRouter;
+exports.registeredHomes=registeredHomes;
+exports.housePrice = this.housePrice;
+exports.houseLocation= this.houseLocation;
+exports.houseRating = this.houseRating;
