@@ -16,7 +16,7 @@ app.set('view engine','ejs');
 app.set('views','views')
 
 app.get('/index.css',(req,res,next)=>{
-    res.sendFile(path.join(rootDir,'views','index.css'),next);
+    res.sendFile(path.join(rootDir,'views','index.css'));
 })
 
 //MIDDLEWARES
