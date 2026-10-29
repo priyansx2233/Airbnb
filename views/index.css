@@ -1,0 +1,108 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem 1rem;
+    background: #f7f7f7;
+    color: #222;
+    font-family: Arial, sans-serif;
+}
+
+header,
+main,
+body > a,
+body > h2,
+body > ul {
+    display: block;
+    max-width: 720px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+header,
+main,
+body > ul {
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+}
+
+header {
+    margin-bottom: 1.5rem;
+}
+
+h1,
+h2 {
+    margin-top: 0;
+}
+
+h1 {
+    color: #d94343;
+}
+
+form {
+    display: grid;
+    gap: 1rem;
+}
+
+input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+}
+
+input[type="submit"] {
+    border: 0;
+    background: #e34f4f;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+input[type="submit"]:hover {
+    background: #c93c3c;
+}
+
+a {
+    color: #c93c3c;
+    font-weight: 700;
+}
+
+body > a {
+    margin: 1.5rem auto;
+}
+
+body > h2 {
+    margin-top: 2rem;
+}
+
+body > ul {
+    list-style: none;
+}
+
+body > ul > li + li {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+body > ul p {
+    margin: 0.4rem 0;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 1rem 0.75rem;
+    }
+
+    header,
+    main,
+    body > ul {
+        padding: 1.1rem;
+    }
+}
