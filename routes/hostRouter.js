@@ -1,16 +1,8 @@
-const path = require('path')
-
 const express = require('express');
-const rootDir = require('../utils/pathUtil');
 const hostRouter = express.Router();
+const homesController = require('../controllers/homes');
 
-hostRouter.get('/host/add-home',(req,res,next)=>{
-    
-    res.sendFile(path.join(rootDir,'views','addHome.html'));
-})
+hostRouter.get('/host/add-home', homesController.getAddhome);
+hostRouter.post('/host/add-home', homesController.postAddhome);
 
-hostRouter.post('/host/add-home',(req,res,next)=>{
-    console.log(req.body);
-    res.sendFile(path.join(rootDir,'views','homeAdded.html'));
-})
-module.exports = hostRouter;
+module.exports = { hostRouter };

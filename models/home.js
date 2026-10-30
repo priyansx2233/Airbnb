@@ -1,3 +1,6 @@
+const fs = require('fs');
+const path = require('path');
+const rootDir = require('../utils/pathUtil');
 const registeredHomes = []; //fake database
 
 module.exports = class Home{
@@ -10,6 +13,10 @@ module.exports = class Home{
     }
     save(){
         registeredHomes.push(this);
+        const filePath = path.join(rootDir,'data','homes.json');
+        fs.writeFile(filePath,JSON.stringify(registeredHomes),(err)=>{
+            console.log("File concluded",err);
+        });
     }
     static fetchAll(){
         return registeredHomes;

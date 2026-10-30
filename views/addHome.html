@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>add-home</title>
+    <link rel="stylesheet" href="/index.css">
 </head>
 <body>
     <header><h1>Register Your Home</h1></header>
     <main><form action="/host/add-home" method = "POST">
-        <input type="text" placeholder="Enter your home" name="home"/>
+        <input type="text" placeholder="Enter your home" name="houseName"/>
+        <input type="number in dollars" placeholder="Price Per Night" name = "housePrice"/>
+        <input type="text" placeholder="Address" name = "houseLocation">
+        <input type="text" placeholder="Rating" name = houseRating>
+        <input type="text" placeholder="photo-url" name = housePhoto>
         <input type="submit"/>
     </form></main>
 </body>
