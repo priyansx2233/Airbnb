@@ -6,7 +6,6 @@ const getAddhome = (req,res,next)=>{
 }
 
 const postAddhome = (req,res,next)=>{
-    console.log(req.body);
     const home = new Home(req.body.houseName,req.body.housePrice,req.body.houseLocation,req.body.houseRating,req.body.housePhoto);
     home.save();
     res.sendFile(path.join(rootDir,'views','homeAdded.html'));
