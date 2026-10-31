@@ -1,51 +1,161 @@
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    padding: 2rem 1rem;
-    background: #f7f7f7;
+    background: #fff;
     color: #222;
     font-family: Arial, sans-serif;
 }
 
-header,
-main,
-body > a,
-body > h2,
-body > ul {
-    display: block;
-    max-width: 720px;
-    margin-right: auto;
-    margin-left: auto;
+/* ── Navbar ── */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #e05252;
+    padding: 14px 24px;
 }
 
-header,
-main,
-body > ul {
-    padding: 1.5rem;
-    border-radius: 12px;
+.nav-btn {
+    text-decoration: none;
+    color: #e05252;
     background: #fff;
-    box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 8px 20px;
+    border-radius: 8px;
 }
 
-header {
-    margin-bottom: 1.5rem;
+.nav-btn.active {
+    background: #fff;
+    color: #e05252;
 }
 
-h1,
-h2 {
-    margin-top: 0;
+.nav-link {
+    text-decoration: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
 }
 
-h1 {
-    color: #d94343;
+.nav-link-active {
+    text-decoration: underline;
+}
+
+/* ── Page content ── */
+.page-content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #e05252;
+    margin-bottom: 24px;
+}
+
+/* ── Home cards ── */
+.homes-grid {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.home-card {
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+    overflow: hidden;
+}
+
+.home-card img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.home-card-content {
+    padding: 16px 16px 8px;
+}
+
+.home-card-content h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 4px;
+}
+
+.home-card-location {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.home-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.home-card-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e05252;
+}
+
+.home-card-rating {
+    font-size: 15px;
+    color: #444;
+}
+
+.home-card-rating span {
+    color: #f5a623;
+}
+
+.home-card-actions {
+    padding: 0 16px 16px;
+}
+
+.btn-book {
+    display: inline-block;
+    background: #3dba6f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-book:hover {
+    background: #34a562;
+}
+
+/* ── Add Home form ── */
+.form-page {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+.form-page h1 {
+    font-size: 22px;
+    color: #e05252;
+    margin-bottom: 20px;
 }
 
 form {
     display: grid;
-    gap: 1rem;
+    gap: 14px;
 }
 
 input {
@@ -54,55 +164,38 @@ input {
     border: 1px solid #ccc;
     border-radius: 8px;
     font: inherit;
+    font-size: 15px;
 }
 
 input[type="submit"] {
     border: 0;
-    background: #e34f4f;
+    background: #e05252;
     color: #fff;
     cursor: pointer;
     font-weight: 700;
+    padding: 12px;
 }
 
 input[type="submit"]:hover {
     background: #c93c3c;
 }
 
-a {
-    color: #c93c3c;
+/* ── Home Added / 404 ── */
+.simple-page {
+    max-width: 480px;
+    margin: 60px auto;
+    padding: 0 16px;
+    text-align: center;
+}
+
+.simple-page h1 {
+    font-size: 24px;
+    color: #e05252;
+    margin-bottom: 16px;
+}
+
+.simple-page a {
+    color: #e05252;
     font-weight: 700;
-}
-
-body > a {
-    margin: 1.5rem auto;
-}
-
-body > h2 {
-    margin-top: 2rem;
-}
-
-body > ul {
-    list-style: none;
-}
-
-body > ul > li + li {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid #eee;
-}
-
-body > ul p {
-    margin: 0.4rem 0;
-}
-
-@media (max-width: 480px) {
-    body {
-        padding: 1rem 0.75rem;
-    }
-
-    header,
-    main,
-    body > ul {
-        padding: 1.1rem;
-    }
+    text-decoration: none;
 }
