@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <title>Airbnb -Add Home</title>
+</head>
+<body>
+    <%- include('../partials/navbar', { activePage: 'add' }) %>
+    <div class="form-page">
+        <h1>Register Your Home</h1>
+        <form action="/host/add-home" method="POST">
+            <input type="text" placeholder="Enter your home" name="houseName"/>
+            <input type="number" placeholder="Price Per Night" name="housePrice"/>
+            <input type="text" placeholder="Address" name="houseLocation">
+            <input type="text" placeholder="Rating" name="houseRating">
+            <input type="text" placeholder="Photo URL" name="housePhoto">
+            <input type="submit" value="Register Home"/>
+        </form>
+    </div>
+</body>
+</html>

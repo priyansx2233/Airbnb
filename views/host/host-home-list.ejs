@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <title>Airbnb - Home-List</title>
+</head>
+<body>
+    <%- include('../partials/navbar', { activePage: 'host' }) %>
+    <div class="page-content">
+        <h2 class="page-title">Following is Hosted:</h2>
+        <ul class="homes-grid">
+            <% registeredHomes.forEach(home => { %>
+            <li class="home-card">
+                <img src="<%= home.housePhoto %>" alt="Photo of <%= home.houseName %>">
+                <div class="home-card-content">
+                    <h3><%= home.houseName %></h3>
+                    <p class="home-card-location"><%= home.houseLocation %></p>
+                    <div class="home-card-meta">
+                        <span class="home-card-price">Rs<%= home.housePrice %> / night</span>
+                        <span class="home-card-rating"><span>★</span> <%= home.houseRating %></span>
+                    </div>
+                </div>
+                <div class="home-card-actions">
+                    <button type="button" class="btn-edit" style="padding: 8px 14px; margin-right: 8px; border: 0; border-radius: 4px; background: #2563eb; color: white; cursor: pointer;">Edit</button>
+                    <button type="button" class="btn-delete" style="padding: 8px 14px; border: 0; border-radius: 4px; background: #dc2626; color: white; cursor: pointer;">Delete</button>
+                </div>
+            </li>
+            <% }) %>
+        </ul>
+    </div>
+</body>
+</html>

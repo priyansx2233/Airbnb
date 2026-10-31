@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const rootDir = require('../utils/pathUtil');
-const registeredHomes = []; //fake database
+// let registeredHomes = []; //fake database
 
 module.exports = class Home{
     constructor(houseName,housePrice,houseLocation,houseRating,housePhoto){
@@ -12,13 +12,23 @@ module.exports = class Home{
         this.housePhoto = housePhoto;
     }
     save(){
-        registeredHomes.push(this);
+        Home.fetchAll(registeredHomes=>{
+            registeredHomes.push(this);
         const filePath = path.join(rootDir,'data','homes.json');
         fs.writeFile(filePath,JSON.stringify(registeredHomes),(err)=>{
             console.log("File concluded",err);
         });
+        })
     }
-    static fetchAll(){
-        return registeredHomes;
+    static fetchAll(callback){
+        const filePath = path.join(rootDir,'data','homes.json');
+        fs.readFile(filePath,(err,data)=>{
+            if(!err && data.length > 0){
+             callback(JSON.parse(data));
+            }
+            else{
+                callback ([]);
+            }
+        })
     }
 }
