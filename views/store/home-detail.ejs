@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <title>Airbnb - <%= home.houseName %></title>
+</head>
+<body>
+    <%- include('../partials/navbar', { activePage: 'homeList' }) %>
+    <div class="page-content">
+        <div class="detail-card">
+            <h2 class="detail-title">Details of</h2>
+            <div class="detail-body">
+                <div class="detail-image-wrap">
+                    <img src="<%= home.housePhoto %>" alt="Photo of <%= home.houseName %>">
+                </div>
+                <div class="detail-info">
+                    <div class="detail-section">
+                        <p class="detail-label">Description</p>
+                    </div>
+                    <div class="detail-section">
+                        <p class="detail-label">Location</p>
+                        <p class="detail-value"><%= home.houseLocation %></p>
+                    </div>
+                    <div class="detail-section">
+                        <p class="detail-label">Price</p>
+                        <p class="detail-price">$<%= home.housePrice %> / night</p>
+                    </div>
+                    <div class="detail-section">
+                        <p class="detail-label">Rating</p>
+                        <p class="detail-rating"><span>★</span> <%= home.houseRating %> / 5</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

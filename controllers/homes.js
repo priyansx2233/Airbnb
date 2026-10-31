@@ -10,7 +10,7 @@ const postAddhome = (req,res,next)=>{
     res.render('host/homeAdded');
 }
 
-const getHomedetails = (req,res,next)=>{
+const getHome = (req,res,next)=>{
     // console.log(registeredHomes)
     const registeredHomes =  Home.fetchAll((registeredHomes)=>{
          res.render('store/Home',{registeredHomes:registeredHomes});
@@ -33,15 +33,27 @@ const HomeList = (req,res,render)=>{
         res.render('store/home-list', { registeredHomes: registeredHomes });
     });
 }
+const getHomeDetails = (req,res,render)=>{
+     const homeId = req.params.homeId;
+     console.log(homeId);
+     Home.findById(homeId,home=>{
+        if(!home)res.redirect("/");
+        else{
+            console.log(home);
+        res.render('store/home-detail', { home: home })
+        }
+     })
+}
 const erro404 = (req,res,next)=>{
     res.status(404).render('404');
 }
 
 exports.getAddhome = getAddhome
 exports.postAddhome = postAddhome
-exports.getHomedetails = getHomedetails
+exports.getHome = getHome
 exports.showBooking = showBooking;
 exports.showFavourites=showFavourites
 exports.HomeList=HomeList;
 exports.hostHomeList=hostHomeList;
+exports.getHomeDetails = getHomeDetails
 exports.erro404 = erro404;

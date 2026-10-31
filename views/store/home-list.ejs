@@ -5,7 +5,7 @@
     <title>Airbnb - Home-List</title>
 </head>
 <body>
-    <%- include('../partials/navbar', { activePage: 'host' }) %>
+    <%- include('../partials/navbar', { activePage: 'homelist' }) %>
     <div class="page-content">
         <h2 class="page-title">Here is full list:</h2>
         <ul class="homes-grid">
@@ -21,6 +21,7 @@
                     </div>
                 </div>
                 <div class="home-card-actions">
+                    <a href="/homes/<%= home.id %>" style="display: inline-block; padding: 8px 14px; color: #fff; background-color: #0287a5; border-radius: 6px; text-decoration: none;">Details</a>
                     <button type="button" class="btn-book">Book</button>
                 </div>
             </li>
