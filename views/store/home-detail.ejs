@@ -28,6 +28,7 @@
                     <div class="detail-section">
                         <p class="detail-label">Rating</p>
                         <p class="detail-rating"><span>★</span> <%= home.houseRating %> / 5</p>
+                        <%- include('../partials/favourite', { home: home }) %>
                     </div>
                 </div>
             </div>

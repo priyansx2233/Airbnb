@@ -1,14 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-       <%- include('../partials/head') %>
-       <title>Airbnb Favourites</title>
+    <%- include('../partials/head') %>
+    <title>Airbnb - Favourites</title>
 </head>
 <body>
     <%- include('../partials/navbar', { activePage: 'favourites' }) %>
     <div class="page-content">
-        <h2 class="page-title">Favourites</h2>
-        Inside the Favourites
+        <h2 class="page-title">Your Favourite Homes:</h2>
+        <% if(favouriteHome.length === 0) { %>
+            <p style="color:#888; text-align:center; margin-top:40px;">No favourites added yet.</p>
+        <% } else { %>
+        <ul class="homes-grid">
+            <% favouriteHome.forEach(home => { %>
+            <li class="home-card">
+                <img src="<%= home.housePhoto %>" alt="Photo of <%= home.houseName %>">
+                <div class="home-card-content">
+                    <h3><%= home.houseName %></h3>
+                    <p class="home-card-location"><%= home.houseLocation %></p>
+                    <div class="home-card-meta">
+                        <span class="home-card-price">Rs<%= home.housePrice %> / night</span>
+                        <span class="home-card-rating"><span>★</span> <%= home.houseRating %></span>
+                    </div>
+                </div>
+                <div class="home-card-actions">
+                    <a href="/homes/<%= home.id %>" class="btn-details">Details</a>
+                    <button type="button" class="btn-book">Book</button>
+                </div>
+            </li>
+            <% }) %>
+        </ul>
+        <% } %>
     </div>
 </body>
 </html>

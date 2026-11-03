@@ -10,4 +10,5 @@ userRouter.get('/store/bookings',homesController.showBooking)
 userRouter.get('/store/favourites',homesController.showFavourites)
 userRouter.get('/store/homelist',homesController.HomeList);
 userRouter.get('/homes/:homeId',homesController.getHomeDetails);
+userRouter.post('/store/favourites',homesController.addtoFavourites);
 module.exports = userRouter;
