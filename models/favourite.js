@@ -19,6 +19,12 @@ module.exports = class favourite{
             
             })
    }
+   static deleteFromFavourite(homeId, callback){
+        favourite.getFavourite(favourites=>{
+            const updated = favourites.filter(id => id !== homeId);
+            fs.writeFile(favouriteDataPath, JSON.stringify(updated), callback);
+        });
+   }
    static getFavourite(callback){
     fs.readFile(favouriteDataPath,(err,data)=>{
         callback(!err? JSON.parse(data):[]);

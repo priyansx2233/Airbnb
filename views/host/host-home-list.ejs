@@ -21,8 +21,10 @@
                     </div>
                 </div>
                 <div class="home-card-actions">
-                    <a href="/host/edit-home/<%=home.id%>?editing=true" class="btn-edit" style="padding: 8px 14px; margin-right: 8px; border: 0; border-radius: 4px; background: #2563eb; color: white; cursor: pointer;">Edit</a>
-                    <button type="button" class="btn-delete" style="padding: 8px 14px; border: 0; border-radius: 4px; background: #dc2626; color: white; cursor: pointer;">Delete</button>
+                    <a href="/host/edit-home/<%=home.id%>?editing=true" class="btn-edit" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 80px; height: 36px; padding: 8px 14px; margin-right: 8px; border: 0; border-radius: 4px; background: #2563eb; color: white; cursor: pointer; text-decoration: none;">Edit</a>
+                    <form action="/host/delete-home/<%=home.id%>" method="POST">
+                        <button type="submit" class="btn-edit" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 80px; height: 36px; padding: 8px 14px; margin-right: 8px; border: 0; border-radius: 4px; background: #eb2525; color: white; cursor: pointer;">Delete</button>
+                    </form>
                 </div>
             </li>
             <% }) %>

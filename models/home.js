@@ -32,9 +32,15 @@ module.exports = class Home{
             }
         })
     }
+    static deleteById(homeId,callback){
+        this.fetchAll(homes=>{
+            homes = homes.filter(home=>home.id!==this.id);
+        })
+    }
     static findById(homeId,callback){
         this.fetchAll(homes=>{
             const homeFound = homes.find((home)=>home.id===homeId);
+            
             callback(homeFound);
         })
     }
