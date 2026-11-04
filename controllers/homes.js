@@ -90,6 +90,23 @@ const addtoFavourites = (req,res,next)=>{
     })
     
 }
+const postDeleteHome = (req,res,next)=>{
+    const homeId = req.params.homeId;
+    Home.fetchAll(homes=>{
+        const updated = homes.filter(h=>h.id!==homeId);
+        const fs = require('fs');
+        const path = require('path');
+        const rootDir = require('../utils/pathUtil');
+        const homeDataPath = path.join(rootDir,'data','homes.json');
+        fs.writeFile(homeDataPath, JSON.stringify(updated), err=>{
+            if(err) return console.log('Error deleting home:', err);
+            Favourite.deleteFromFavourite(homeId, err=>{
+                if(err) console.log('Error removing from favourites:', err);
+                res.redirect('/host/host-home');
+            });
+        });
+    });
+}
 
 const erro404 = (req,res,next)=>{
     res.status(404).render('404');
@@ -106,4 +123,5 @@ exports.HomeList=HomeList;
 exports.hostHomeList=hostHomeList;
 exports.getHomeDetails = getHomeDetails
 exports.addtoFavourites = addtoFavourites;
+exports.postDeleteHome=postDeleteHome;
 exports.erro404 = erro404;
