@@ -9,7 +9,6 @@ const {hostRouter} = require('./routes/hostRouter.js')
 const userRouter = require('./routes/userRouter.js')
 const rootDir    = require('./utils/pathUtil.js')
 
-
 const app = express();
 
 app.use(express.urlencoded());
