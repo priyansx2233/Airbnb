@@ -10,7 +10,9 @@ const userRouter = require('./routes/userRouter.js')
 const rootDir    = require('./utils/pathUtil.js')
 
 const app = express();
-app.use(express.urlencoded({ extended: false }));
+
+app.use(express.urlencoded());
+
 app.set('view engine','ejs');
 app.set('views','views')
 
