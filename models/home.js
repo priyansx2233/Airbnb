@@ -1,47 +1,40 @@
-const fs = require('fs');
-const path = require('path');
-const rootDir = require('../utils/pathUtil');
-const homeDataPath = path.join(rootDir,'data','homes.json');
-
-// let registeredHomes = []; //fake database
+const db = require('../utils/database');
 
 module.exports = class Home{
-    constructor(houseName,housePrice,houseLocation,houseRating,housePhoto){
-        this.houseName = houseName;
-        this.housePrice =housePrice;
-        this.houseLocation = houseLocation;
-        this.houseRating = houseRating;
-        this.housePhoto = housePhoto;
+    constructor(houseName,housePrice,houseLocation,houseRating,housePhoto,description,id){
+        this.houseName    = houseName;
+        this.housePrice   = housePrice;
+        this.houseLocation= houseLocation;
+        this.houseRating  = houseRating;
+        this.housePhoto   = housePhoto;
+        this.description  = description;
+        this.id           = id;
     }
+
     save(){
-        this.id = Math.random().toString();
-        Home.fetchAll(registeredHomes=>{
-            registeredHomes.push(this);
-        fs.writeFile(homeDataPath,JSON.stringify(registeredHomes),(err)=>{
-            console.log("File concluded",err);
-        });
-        })
+        if(this.id){
+            // UPDATE existing
+            return db.execute(
+                'UPDATE homes SET name=?, price=?, location=?, rating=?, imageUrl=?, description=? WHERE id=?',
+                [this.houseName, this.housePrice, this.houseLocation, this.houseRating, this.housePhoto, this.description, this.id]
+            );
+        }
+        // INSERT new
+        return db.execute(
+            'INSERT INTO homes(name, price, location, rating, imageUrl, description) VALUES(?,?,?,?,?,?)',
+            [this.houseName, this.housePrice, this.houseLocation, this.houseRating, this.housePhoto, this.description]
+        );
     }
-    static fetchAll(callback){
-        fs.readFile(homeDataPath,(err,data)=>{
-            if(!err && data.length > 0){
-             callback(JSON.parse(data));
-            }
-            else{
-                callback ([]);
-            }
-        })
+
+    static fetchAll(){
+        return db.execute('SELECT * FROM homes');
     }
-    static deleteById(homeId,callback){
-        this.fetchAll(homes=>{
-            homes = homes.filter(home=>home.id!==this.id);
-        })
+
+    static findById(homeId){
+        return db.execute('SELECT * FROM homes WHERE id=?', [homeId]);
     }
-    static findById(homeId,callback){
-        this.fetchAll(homes=>{
-            const homeFound = homes.find((home)=>home.id===homeId);
-            
-            callback(homeFound);
-        })
+
+    static deleteById(homeId){
+        return db.execute('DELETE FROM homes WHERE id=?', [homeId]);
     }
 }

@@ -14,18 +14,21 @@
         <ul class="homes-grid">
             <% favouriteHome.forEach(home => { %>
             <li class="home-card">
-                <img src="<%= home.housePhoto %>" alt="Photo of <%= home.houseName %>">
+                <img src="<%= home.imageUrl %>" alt="Photo of <%= home.name %>">
                 <div class="home-card-content">
-                    <h3><%= home.houseName %></h3>
-                    <p class="home-card-location"><%= home.houseLocation %></p>
+                    <h3><%= home.name %></h3>
+                    <p class="home-card-location"><%= home.location %></p>
                     <div class="home-card-meta">
-                        <span class="home-card-price">Rs<%= home.housePrice %> / night</span>
-                        <span class="home-card-rating"><span>★</span> <%= home.houseRating %></span>
+                        <span class="home-card-price">Rs<%= home.price %> / night</span>
+                        <span class="home-card-rating"><span>★</span> <%= home.rating %></span>
                     </div>
                 </div>
                 <div class="home-card-actions">
                     <a href="/homes/<%= home.id %>" class="btn-details">Details</a>
                     <button type="button" class="btn-book">Book</button>
+                    <form action="/favourites/delete/<%= home.id %>" method="POST" style="display:inline;">
+                        <button type="submit" class="btn-delete">Remove</button>
+                    </form>
                 </div>
             </li>
             <% }) %>
