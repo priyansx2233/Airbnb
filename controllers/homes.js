@@ -1,9 +1,8 @@
 const Home      = require('../models/home');
-const Favourite = require('../models/favourite');
 
 const getHome = (req, res, next) => {
     Home.fetchAll()
-        .then(([registeredHomes]) => {
+        .then(registeredHomes => {
             res.render('store/Home', { registeredHomes });
         })
         .catch(err => console.log(err));
@@ -16,8 +15,7 @@ const getAddhome = (req, res, next) => {
 const getEditHome = (req, res, next) => {
     const homeId = req.params.homeId;
     Home.findById(homeId)
-        .then(([homes]) => {
-            const home = homes[0];
+        .then(home => {
             if (!home) {
                 console.log('Home Not Found');
                 return res.redirect('/host/host-home');
@@ -51,14 +49,14 @@ const postEditHome = (req, res, next) => {
         req.body.description,
         req.body.homeId
     );
-    home.save()
-        .then(() => res.redirect('/host/host-home'))
-        .catch(err => console.log(err));
+    home.save().then(() => {
+        console.log("Home saved ")
+    })
 };
 
 const hostHomeList = (req, res, next) => {
     Home.fetchAll()
-        .then(([registeredHomes]) => {
+        .then(registeredHomes => {
             res.render('host/host-home-list', { registeredHomes });
         })
         .catch(err => console.log(err));
@@ -69,19 +67,21 @@ const showBooking = (req, res, next) => {
 };
 
 const showFavourites = (req, res, next) => {
-    Favourite.getFavourite(favourites => {
-        Home.fetchAll()
-            .then(([registeredHomes]) => {
-                const favouriteHome = registeredHomes.filter(home => favourites.includes(String(home.id)));
-                res.render('store/favourite-list', { favouriteHome });
-            })
-            .catch(err => console.log(err));
-    });
+    if (!req.user) {
+        return res.redirect('/login');
+    }
+    const favouriteIds = req.user.favouriteHomes.map(id => id.toString());
+    Home.fetchAll()
+        .then(registeredHomes => {
+            const favouriteHome = registeredHomes.filter(home => favouriteIds.includes(home.id));
+            res.render('store/favourite-list', { favouriteHome });
+        })
+        .catch(err => console.log(err));
 };
 
 const HomeList = (req, res, next) => {
     Home.fetchAll()
-        .then(([registeredHomes]) => {
+        .then(registeredHomes => {
             res.render('store/home-list', { registeredHomes });
         })
         .catch(err => console.log(err));
@@ -90,8 +90,7 @@ const HomeList = (req, res, next) => {
 const getHomeDetails = (req, res, next) => {
     const homeId = req.params.homeId;
     Home.findById(homeId)
-        .then(([homes]) => {
-            const home = homes[0];
+        .then(home => {
             if (!home) return res.redirect('/');
             res.render('store/home-detail', { home });
         })
@@ -99,30 +98,36 @@ const getHomeDetails = (req, res, next) => {
 };
 
 const addtoFavourites = (req, res, next) => {
-    Favourite.addToFavourite(req.body.id, error => {
-        if (error) console.log('Error While marking favourite');
-        res.redirect('/store/favourites');
-    });
+    if (!req.user) {
+        return res.redirect('/login');
+    }
+    const homeId = req.body.id;
+    const user = req.user;
+    if (user.favouriteHomes.map(id => id.toString()).includes(homeId)) {
+        return res.redirect('/store/favourites');
+    }
+    user.favouriteHomes.push(homeId);
+    user.save()
+        .then(() => res.redirect('/store/favourites'))
+        .catch(err => console.log(err));
 };
 
 const postDeleteHome = (req, res, next) => {
     const homeId = req.params.homeId;
     Home.deleteById(homeId)
-        .then(() => {
-            Favourite.deleteFromFavourite(homeId, err => {
-                if (err) console.log('Error removing from favourites:', err);
-                res.redirect('/host/host-home');
-            });
-        })
+        .then(() => res.redirect('/host/host-home'))
         .catch(err => console.log(err));
 };
 
 const deleteFavourite = (req, res, next) => {
+    if (!req.user) {
+        return res.redirect('/login');
+    }
     const homeId = req.params.homeId;
-    Favourite.deleteFromFavourite(homeId, err => {
-        if (err) console.log('Error removing from favourites:', err);
-        res.redirect('/store/favourites');
-    });
+    req.user.favouriteHomes = req.user.favouriteHomes.filter(id => id.toString() !== homeId);
+    req.user.save()
+        .then(() => res.redirect('/store/favourites'))
+        .catch(err => console.log(err));
 };
 
 const erro404 = (req, res, next) => {

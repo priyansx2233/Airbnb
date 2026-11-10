@@ -1,9 +1,23 @@
-<nav class="navbar">
-    <a href="/" class="nav-btn<%= activePage === 'home' ? ' active' : '' %>">Airbnb</a>
-    <a href="/store/bookings" class="nav-link<%= activePage === 'bookings' ? ' nav-link-active' : '' %>">Bookings</a>
-    <a href="/store/favourites" class="nav-link<%= activePage === 'favourites' ? ' nav-link-active' : '' %>">Favourites</a>
-    <a href="/store/homelist" class="nav-link<%= activePage === 'homelist' ? ' nav-link-active' : '' %>">Home-List</a>
-    <a href="/host/host-home" class="nav-link<%= activePage === 'host' ? ' nav-link-active' : '' %>">Hosted Homes</a>
-    <a href="/host/add-home" class="nav-link<%= activePage === 'add' ? ' nav-link-active' : '' %>">Add Home</a>
-
+<nav style="position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #ebebeb;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:80px;box-shadow:0 2px 8px rgba(0,0,0,.08);">
+    <a href="/" style="font-size:22px;font-weight:800;color:#ff385c;text-decoration:none;letter-spacing:-0.5px;">airbnb</a>
+    <div style="display:flex;align-items:center;gap:8px;">
+        <% const loggedIn = typeof isLoggedIn !== 'undefined' && isLoggedIn; %>
+        <% const userObj = typeof user !== 'undefined' ? user : null; %>
+        <% if(loggedIn) { %>
+            <a href="/" style="padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= activePage==='home'?'background:#f7f7f7;':'' %>">Explore</a>
+            <a href="/store/bookings" style="padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= activePage==='bookings'?'background:#f7f7f7;':'' %>">Bookings</a>
+            <a href="/store/favourites" style="padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= activePage==='favourites'?'background:#f7f7f7;':'' %>">Favourites</a>
+            <a href="/store/homelist" style="padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= activePage==='homelist'?'background:#f7f7f7;':'' %>">All Homes</a>
+            <% if(userObj && userObj.userType === 'host') { %>
+                <a href="/host/host-home" style="padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= activePage==='host'?'background:#f7f7f7;':'' %>">My Listings</a>
+                <a href="/host/add-home" style="padding:10px 16px;border-radius:22px;font-size:14px;font-weight:600;color:#fff;background:#ff385c;text-decoration:none;">+ Add Home</a>
+            <% } %>
+            <form action="/logout" method="POST" style="margin:0;">
+                <button type="submit" style="padding:10px 16px;border-radius:22px;border:1px solid #ddd;background:#fff;font-size:14px;font-weight:600;color:#222;cursor:pointer;">Logout</button>
+            </form>
+        <% } else { %>
+            <a href="/login" style="padding:10px 16px;border-radius:22px;border:1px solid #ddd;background:#fff;font-size:14px;font-weight:600;color:#222;text-decoration:none;">Log in</a>
+            <a href="/signup" style="padding:10px 16px;border-radius:22px;font-size:14px;font-weight:600;color:#fff;background:#ff385c;text-decoration:none;">Sign up</a>
+        <% } %>
+    </div>
 </nav>

@@ -2,33 +2,45 @@
 <html lang="en">
 <head>
     <%- include('../partials/head') %>
-    <title>Airbnb - Home-List</title>
+    <title>Airbnb - My Listings</title>
 </head>
 <body>
     <%- include('../partials/navbar', { activePage: 'host' }) %>
     <div class="page-content">
-        <h2 class="page-title">Following is Hosted:</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;">
+            <h2 class="page-title" style="margin:0;">My Listings</h2>
+            <a href="/host/add-home" style="padding:12px 20px;background:#ff385c;color:#fff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">+ Add New</a>
+        </div>
+
+        <% if(registeredHomes.length === 0) { %>
+            <div class="empty-state">
+                <p style="font-size:48px;margin-bottom:16px;">🏠</p>
+                <p>You haven't listed any homes yet.</p>
+                <a href="/host/add-home" style="display:inline-block;margin-top:16px;padding:12px 24px;background:#ff385c;color:#fff;border-radius:8px;font-weight:600;text-decoration:none;">List your first home</a>
+            </div>
+        <% } else { %>
         <ul class="homes-grid">
             <% registeredHomes.forEach(home => { %>
             <li class="home-card">
                 <img src="<%= home.imageUrl %>" alt="Photo of <%= home.name %>">
                 <div class="home-card-content">
                     <h3><%= home.name %></h3>
-                    <p class="home-card-location"><%= home.location %></p>
+                    <p class="home-card-location">📍 <%= home.location %></p>
                     <div class="home-card-meta">
                         <span class="home-card-price">Rs<%= home.price %> / night</span>
-                        <span class="home-card-rating"><span>★</span> <%= home.rating %></span>
+                        <span class="home-card-rating">★ <%= home.rating %></span>
                     </div>
                 </div>
                 <div class="home-card-actions">
-                    <a href="/host/edit-home/<%=home.id%>?editing=true" class="btn-edit" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 80px; height: 36px; padding: 8px 14px; margin-right: 8px; border: 0; border-radius: 4px; background: #2563eb; color: white; cursor: pointer; text-decoration: none;">Edit</a>
-                    <form action="/host/delete-home/<%=home.id%>" method="POST">
-                        <button type="submit" class="btn-edit" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 80px; height: 36px; padding: 8px 14px; margin-right: 8px; border: 0; border-radius: 4px; background: #eb2525; color: white; cursor: pointer;">Delete</button>
+                    <a href="/host/edit-home/<%= home.id %>" class="btn-edit">Edit</a>
+                    <form action="/host/delete-home/<%= home.id %>" method="POST" style="flex:1;">
+                        <button type="submit" class="btn-delete" style="width:100%;">Delete</button>
                     </form>
                 </div>
             </li>
             <% }) %>
         </ul>
+        <% } %>
     </div>
 </body>
 </html>
