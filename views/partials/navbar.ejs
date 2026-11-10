@@ -1,23 +1,45 @@
-<nav style="position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #ebebeb;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:80px;box-shadow:0 2px 8px rgba(0,0,0,.08);">
-    <a href="/" style="font-size:22px;font-weight:800;color:#ff385c;text-decoration:none;letter-spacing:-0.5px;">airbnb</a>
-    <div style="display:flex;align-items:center;gap:8px;">
+<nav style="position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);border-bottom:1px solid #ebebeb;padding:0 clamp(16px, 4vw, 36px);display:flex;align-items:center;justify-content:space-between;height:76px;box-shadow:0 2px 10px rgba(0,0,0,0.04);">
+    <a href="/" style="display:flex;align-items:center;gap:6px;text-decoration:none;">
+        <span style="font-size:24px;color:#ff385c;">♥</span>
+        <span style="font-size:22px;font-weight:800;color:#ff385c;letter-spacing:-0.5px;">airbnb</span>
+    </a>
+
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <% const loggedIn = typeof isLoggedIn !== 'undefined' && isLoggedIn; %>
         <% const userObj = typeof user !== 'undefined' ? user : null; %>
+        <% const current = typeof activePage !== 'undefined' ? activePage : ''; %>
+
         <% if(loggedIn) { %>
-            <a href="/" style="padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= activePage==='home'?'background:#f7f7f7;':'' %>">Explore</a>
-            <a href="/store/bookings" style="padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= activePage==='bookings'?'background:#f7f7f7;':'' %>">Bookings</a>
-            <a href="/store/favourites" style="padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= activePage==='favourites'?'background:#f7f7f7;':'' %>">Favourites</a>
-            <a href="/store/homelist" style="padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= activePage==='homelist'?'background:#f7f7f7;':'' %>">All Homes</a>
+            <a href="/" style="padding:9px 15px;border-radius:24px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= current==='home'?'background:#f2f2f2;font-weight:700;':'' %>">Explore</a>
+            <a href="/store/favourites" style="padding:9px 15px;border-radius:24px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= current==='favourites'?'background:#f2f2f2;font-weight:700;':'' %>">Favourites</a>
+            <a href="/store/homelist" style="padding:9px 15px;border-radius:24px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= current==='homelist'?'background:#f2f2f2;font-weight:700;':'' %>">Home-List</a>
+
             <% if(userObj && userObj.userType === 'host') { %>
-                <a href="/host/host-home" style="padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= activePage==='host'?'background:#f7f7f7;':'' %>">My Listings</a>
-                <a href="/host/add-home" style="padding:10px 16px;border-radius:22px;font-size:14px;font-weight:600;color:#fff;background:#ff385c;text-decoration:none;">+ Add Home</a>
+                <a href="/store/bookings" style="padding:9px 15px;border-radius:24px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= current==='bookings'?'background:#f2f2f2;font-weight:700;':'' %>">Bookings</a>
+                <a href="/host/host-home" style="padding:9px 15px;border-radius:24px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= current==='host'?'background:#f2f2f2;font-weight:700;':'' %>">Hosted Homes</a>
+                <a href="/host/add-home" style="padding:9px 16px;border-radius:24px;font-size:14px;font-weight:600;color:#fff;background:#ff385c;text-decoration:none;<%= current==='add'?'background:#e00b41;':'' %>">+ Add Home</a>
             <% } %>
-            <form action="/logout" method="POST" style="margin:0;">
-                <button type="submit" style="padding:10px 16px;border-radius:22px;border:1px solid #ddd;background:#fff;font-size:14px;font-weight:600;color:#222;cursor:pointer;">Logout</button>
+
+            <div style="display:flex;align-items:center;gap:6px;padding:6px 12px;background:#f7f7f7;border-radius:20px;border:1px solid #eaeaea;margin-left:4px;">
+                <span style="display:inline-block;width:24px;height:24px;border-radius:50%;background:#222;color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:24px;text-transform:uppercase;">
+                    <%= userObj && userObj.firstname ? userObj.firstname[0] : 'U' %>
+                </span>
+                <span style="font-size:13px;font-weight:600;color:#333;text-transform:capitalize;">
+                    <%= userObj ? (userObj.firstname || userObj.userType) : 'User' %>
+                </span>
+                <span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;background:<%= userObj && userObj.userType==='host'?'#ff385c':'#222' %>;color:#fff;text-transform:uppercase;">
+                    <%= userObj ? userObj.userType : 'guest' %>
+                </span>
+            </div>
+
+            <form action="/logout" method="POST" style="margin:0 0 0 4px;">
+                <button type="submit" style="padding:9px 16px;border-radius:24px;border:1px solid #ddd;background:#fff;font-size:14px;font-weight:600;color:#222;cursor:pointer;transition:border-color .2s;">Logout</button>
             </form>
         <% } else { %>
-            <a href="/login" style="padding:10px 16px;border-radius:22px;border:1px solid #ddd;background:#fff;font-size:14px;font-weight:600;color:#222;text-decoration:none;">Log in</a>
-            <a href="/signup" style="padding:10px 16px;border-radius:22px;font-size:14px;font-weight:600;color:#fff;background:#ff385c;text-decoration:none;">Sign up</a>
+            <a href="/" style="padding:9px 15px;border-radius:24px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= current==='home'?'background:#f2f2f2;font-weight:700;':'' %>">Explore</a>
+            <a href="/store/homelist" style="padding:9px 15px;border-radius:24px;font-size:14px;font-weight:600;color:#222;text-decoration:none;<%= current==='homelist'?'background:#f2f2f2;font-weight:700;':'' %>">Home-List</a>
+            <a href="/login" style="padding:9px 18px;border-radius:24px;border:1px solid #ddd;background:#fff;font-size:14px;font-weight:600;color:#222;text-decoration:none;">Log in</a>
+            <a href="/signup" style="padding:9px 18px;border-radius:24px;font-size:14px;font-weight:600;color:#fff;background:#ff385c;text-decoration:none;">Sign up</a>
         <% } %>
     </div>
 </nav>

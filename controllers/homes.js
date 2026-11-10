@@ -63,6 +63,9 @@ const hostHomeList = (req, res, next) => {
 };
 
 const showBooking = (req, res, next) => {
+    if (!req.user || req.user.userType !== 'host') {
+        return res.redirect('/');
+    }
     res.render('store/bookings');
 };
 
@@ -70,7 +73,8 @@ const showFavourites = (req, res, next) => {
     if (!req.user) {
         return res.redirect('/login');
     }
-    const favouriteIds = req.user.favouriteHomes.map(id => id.toString());
+    const favouriteHomes = req.user.favouriteHomes || [];
+    const favouriteIds = favouriteHomes.map(id => id.toString());
     Home.fetchAll()
         .then(registeredHomes => {
             const favouriteHome = registeredHomes.filter(home => favouriteIds.includes(home.id));
@@ -103,6 +107,9 @@ const addtoFavourites = (req, res, next) => {
     }
     const homeId = req.body.id;
     const user = req.user;
+    if (!user.favouriteHomes) {
+        user.favouriteHomes = [];
+    }
     if (user.favouriteHomes.map(id => id.toString()).includes(homeId)) {
         return res.redirect('/store/favourites');
     }
@@ -124,6 +131,9 @@ const deleteFavourite = (req, res, next) => {
         return res.redirect('/login');
     }
     const homeId = req.params.homeId;
+    if (!req.user.favouriteHomes) {
+        req.user.favouriteHomes = [];
+    }
     req.user.favouriteHomes = req.user.favouriteHomes.filter(id => id.toString() !== homeId);
     req.user.save()
         .then(() => res.redirect('/store/favourites'))

@@ -23,7 +23,7 @@ app.get('/index.css',(req,res,next)=>{
 })
 
 const store = new MongoDBStore({
-    uri:env.MONGO_URL,
+    uri:process.env.MONGO_URL,
     collection:'session'
 })
 

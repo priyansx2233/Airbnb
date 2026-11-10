@@ -1,8 +1,11 @@
 const { check, validationResult } = require("express-validator");
-const User= require('../models/user')
+const User = require('../models/user')
 const bcrypt = require('bcrypt');
 exports.getLogin = (req, res, next) => {
-    res.render('auth/login', { errorMessage: null, oldEmail: '' ,user:{}});
+    if (req.session.isLoggedIn) {
+        return res.redirect('/');
+    }
+    res.render('auth/login', { errorMessage: null, oldEmail: '' });
 };
 
 exports.postLogin = async (req, res, next) => {
@@ -16,8 +19,7 @@ exports.postLogin = async (req, res, next) => {
         if (!user) {
             return res.status(422).render('auth/login', {
                 errorMessage: 'No account found with that email.',
-                oldEmail: email,
-                user:{}
+                oldEmail: email
             });
         }
 
@@ -26,38 +28,42 @@ exports.postLogin = async (req, res, next) => {
         if (!match) {
             return res.status(422).render('auth/login', {
                 errorMessage: 'Incorrect password. Please try again.',
-                oldEmail: email,
-                user:{}
+                oldEmail: email
             });
         }
 
         // Password matched → create session and redirect home
         req.session.isLoggedIn = true;
-        req.session.userId = user._id;
+        req.session.userId = user._id.toString();
         req.session.userType = user.userType;
-        res.redirect('/');
+        req.session.save(err => {
+            if (err) console.log('Session save error:', err);
+            res.redirect('/');
+        });
 
     } catch (err) {
         console.log('Login error:', err);
         res.status(500).render('auth/login', {
             errorMessage: 'Something went wrong. Please try again.',
-            oldEmail: email,
-            user:{}
+            oldEmail: email
         });
     }
 };
 
 exports.postLogout = (req, res, next) => {
-    req.session.destroy(() => {
+    req.session.destroy(err => {
+        if (err) console.log('Session destroy error:', err);
         res.redirect('/login');
     });
 };
 
 exports.getSignup = (req, res, next) => {
+    if (req.session.isLoggedIn) {
+        return res.redirect('/');
+    }
     res.render('auth/signup', {
         errorMessages: [],
-        oldInput: { firstname: '', lastname: '', email: '', userType: '' },
-        user: {}
+        oldInput: { firstname: '', lastname: '', email: '', userType: '' }
     });
 };
 
@@ -120,8 +126,8 @@ exports.postSignup = [
             return res.status(422).render('auth/signup', {
                 isLoggedIn: false,
                 errorMessages: errors.array().map(e => e.msg),
-                oldInput: { firstname, lastname, email,password, userType },
-                user:{}
+                oldInput: { firstname, lastname, email, password, userType },
+                user: {}
             });
         }
         bcrypt.hash(password, 12)
@@ -129,20 +135,22 @@ exports.postSignup = [
             const user = new User({ firstname, lastname, email, password: hashedPassword, userType });
             return user.save();
         }).then((savedUser) => {
-            req.session.userId = savedUser._id;
+            req.session.userId = savedUser._id.toString();
             req.session.userType = userType;
             req.session.isLoggedIn = true;
-            res.redirect('/');
+            req.session.save(err => {
+                if (err) console.log('Session save error:', err);
+                res.redirect('/');
+            });
         }).catch(err => {
             console.log('Signup error:', err.message);
             return res.status(422).render('auth/signup', {
                 isLoggedIn: false,
                 errorMessages: [err.message],
-                oldInput: { firstname, lastname, email, password, userType },
-                user:{}
+                oldInput: { firstname, lastname, email, password, userType }
             });
         })
 
-        
+
     }
 ];
