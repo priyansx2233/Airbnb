@@ -2,35 +2,33 @@
 <html lang="en">
 <head>
     <%- include('../partials/head') %>
-    <title>Airbnb - <%= home.houseName %></title>
+    <title>Airbnb - <%= home.name %></title>
 </head>
 <body>
-    <%- include('../partials/navbar', { activePage: 'homeList' }) %>
-    <div class="page-content">
-        <div class="detail-card">
-            <h2 class="detail-title">Details of</h2>
-            <div class="detail-body">
-                <div class="detail-image-wrap">
-                    <img src="<%= home.housePhoto %>" alt="Photo of <%= home.houseName %>">
+    <%- include('../partials/navbar', { activePage: 'homelist' }) %>
+    <div class="detail-page">
+        <img src="<%= home.imageUrl %>" alt="Photo of <%= home.name %>">
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;">
+            <!-- Left: Info -->
+            <div style="flex:1;min-width:280px;">
+                <h1><%= home.name %></h1>
+                <div class="detail-meta">
+                    <span>📍 <%= home.location %></span>
+                    <span>⭐ <%= home.rating %> / 5</span>
                 </div>
-                <div class="detail-info">
-                    <div class="detail-section">
-                        <p class="detail-label">Description</p>
-                    </div>
-                    <div class="detail-section">
-                        <p class="detail-label">Location</p>
-                        <p class="detail-value"><%= home.houseLocation %></p>
-                    </div>
-                    <div class="detail-section">
-                        <p class="detail-label">Price</p>
-                        <p class="detail-price">$<%= home.housePrice %> / night</p>
-                    </div>
-                    <div class="detail-section">
-                        <p class="detail-label">Rating</p>
-                        <p class="detail-rating"><span>★</span> <%= home.houseRating %> / 5</p>
-                        <%- include('../partials/favourite', { home: home }) %>
-                    </div>
-                </div>
+                <hr style="border:none;border-top:1px solid #ebebeb;margin:20px 0;">
+                <h3 style="font-size:18px;font-weight:600;margin-bottom:12px;">About this place</h3>
+                <p class="detail-desc"><%= home.description || 'No description provided.' %></p>
+            </div>
+
+            <!-- Right: Booking box -->
+            <div class="detail-price-box" style="min-width:280px;">
+                <div class="price">Rs<%= home.price %> <span style="font-size:16px;font-weight:400;color:#717171;">/ night</span></div>
+                <hr style="border:none;border-top:1px solid #ebebeb;margin:16px 0;">
+                <%- include('../partials/favourite', { home: home }) %>
+                <button type="button" style="width:100%;padding:14px;background:#ff385c;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px;">Reserve</button>
+                <p style="text-align:center;color:#717171;font-size:13px;margin-top:12px;">You won't be charged yet</p>
             </div>
         </div>
     </div>

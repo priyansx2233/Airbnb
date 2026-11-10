@@ -6,19 +6,46 @@
 </head>
 <body>
     <%- include('../partials/navbar', { activePage: 'add' }) %>
-    <div class="form-page">
-        <h1><%= editing ? 'Edit' : 'Register' %> Your Home</h1>
+    <div class="form-card">
+        <h2><%= editing ? 'Edit Your Listing' : 'Register Your Home' %></h2>
         <form action="/host/<%= editing ? 'edit-home' : 'add-home' %>" method="POST">
             <% if(editing) { %>
                 <input type="hidden" name="homeId" value="<%= home.id %>">
             <% } %>
-            <input type="text"   placeholder="Enter your home"  name="houseName"     value="<%= editing ? home.houseName    : '' %>"/>
-            <input type="number" placeholder="Price Per Night"  name="housePrice"    value="<%= editing ? home.housePrice   : '' %>"/>
-            <input type="text"   placeholder="Address"          name="houseLocation" value="<%= editing ? home.houseLocation: '' %>"/>
-            <input type="text"   placeholder="Rating"           name="houseRating"   value="<%= editing ? home.houseRating  : '' %>"/>
-            <input type="text"   placeholder="Photo URL"        name="housePhoto"    value="<%= editing ? home.housePhoto   : '' %>"/>
-            <textarea name="description" type = "text" placeholder="describe your home" <%=editing? home.description:''%>></textarea>
-            <input type="submit" value="<%= editing ? 'Update Home' : 'Register Home' %>"/>
+
+            <div class="form-group">
+                <label>Home Name</label>
+                <input type="text" placeholder="e.g. Cozy Beach House" name="houseName"
+                    value="<%= editing ? home.name : '' %>" required>
+            </div>
+            <div class="form-group">
+                <label>Price Per Night (Rs)</label>
+                <input type="number" placeholder="e.g. 2500" name="housePrice"
+                    value="<%= editing ? home.price : '' %>" required>
+            </div>
+            <div class="form-group">
+                <label>Location / Address</label>
+                <input type="text" placeholder="e.g. Goa, India" name="houseLocation"
+                    value="<%= editing ? home.location : '' %>" required>
+            </div>
+            <div class="form-group">
+                <label>Rating (1–5)</label>
+                <input type="text" placeholder="e.g. 4.5" name="houseRating"
+                    value="<%= editing ? home.rating : '' %>" required>
+            </div>
+            <div class="form-group">
+                <label>Photo URL</label>
+                <input type="text" placeholder="https://..." name="housePhoto"
+                    value="<%= editing ? home.imageUrl : '' %>" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" placeholder="Describe your home..."><%= editing ? home.description : '' %></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <%= editing ? 'Update Listing' : 'List My Home' %>
+            </button>
         </form>
     </div>
 </body>

@@ -1,40 +1,60 @@
-const db = require('../utils/database');
+const mongoose = require('mongoose');
 
-module.exports = class Home{
-    constructor(houseName,housePrice,houseLocation,houseRating,housePhoto,description,id){
-        this.houseName    = houseName;
-        this.housePrice   = housePrice;
-        this.houseLocation= houseLocation;
-        this.houseRating  = houseRating;
-        this.housePhoto   = housePhoto;
-        this.description  = description;
-        this.id           = id;
+const homeSchema = new mongoose.Schema({
+    name:        { type: String, required: true },
+    price:       { type: String, required: true },
+    location:    { type: String, required: true },
+    rating:      { type: String, required: true },
+    imageUrl:    { type: String, required: true },
+    description: { type: String }
+});
+
+const HomeModel = mongoose.model('Home', homeSchema);
+
+module.exports = class Home {
+    constructor(houseName, housePrice, houseLocation, houseRating, housePhoto, description, id) {
+        this.name        = houseName;
+        this.price       = housePrice;
+        this.location    = houseLocation;
+        this.rating      = houseRating;
+        this.imageUrl    = housePhoto;
+        this.description = description;
+        this.id          = id;
     }
 
-    save(){
-        if(this.id){
-            // UPDATE existing
-            return db.execute(
-                'UPDATE homes SET name=?, price=?, location=?, rating=?, imageUrl=?, description=? WHERE id=?',
-                [this.houseName, this.housePrice, this.houseLocation, this.houseRating, this.housePhoto, this.description, this.id]
-            );
+    save() {
+        if (this.id) {
+            return HomeModel.findByIdAndUpdate(this.id, {
+                name:        this.name,
+                price:       this.price,
+                location:    this.location,
+                rating:      this.rating,
+                imageUrl:    this.imageUrl,
+                description: this.description
+            });
         }
-        // INSERT new
-        return db.execute(
-            'INSERT INTO homes(name, price, location, rating, imageUrl, description) VALUES(?,?,?,?,?,?)',
-            [this.houseName, this.housePrice, this.houseLocation, this.houseRating, this.housePhoto, this.description]
-        );
+        const doc = new HomeModel({
+            name:        this.name,
+            price:       this.price,
+            location:    this.location,
+            rating:      this.rating,
+            imageUrl:    this.imageUrl,
+            description: this.description
+        });
+        return doc.save();
     }
 
-    static fetchAll(){
-        return db.execute('SELECT * FROM homes');
+    static fetchAll() {
+        return HomeModel.find().lean()
+            .then(homes => homes.map(h => ({ ...h, id: h._id.toString() })));
     }
 
-    static findById(homeId){
-        return db.execute('SELECT * FROM homes WHERE id=?', [homeId]);
+    static findById(homeId) {
+        return HomeModel.findById(homeId).lean()
+            .then(home => home ? { ...home, id: home._id.toString() } : null);
     }
 
-    static deleteById(homeId){
-        return db.execute('DELETE FROM homes WHERE id=?', [homeId]);
+    static deleteById(homeId) {
+        return HomeModel.findByIdAndDelete(homeId);
     }
-}
+};

@@ -2,31 +2,35 @@
 <html lang="en">
 <head>
     <%- include('../partials/head') %>
-    <title>Airbnb - Home-List</title>
+    <title>Airbnb - All Homes</title>
 </head>
 <body>
     <%- include('../partials/navbar', { activePage: 'homelist' }) %>
     <div class="page-content">
-        <h2 class="page-title">Here is full list:</h2>
+        <h2 class="page-title">All Homes</h2>
+        <% if(registeredHomes.length === 0) { %>
+            <div class="empty-state">No homes available yet.</div>
+        <% } else { %>
         <ul class="homes-grid">
             <% registeredHomes.forEach(home => { %>
             <li class="home-card">
                 <img src="<%= home.imageUrl %>" alt="Photo of <%= home.name %>">
                 <div class="home-card-content">
                     <h3><%= home.name %></h3>
-                    <p class="home-card-location"><%= home.location %></p>
+                    <p class="home-card-location">📍 <%= home.location %></p>
                     <div class="home-card-meta">
                         <span class="home-card-price">Rs<%= home.price %> / night</span>
-                        <span class="home-card-rating"><span>★</span> <%= home.rating %></span>
+                        <span class="home-card-rating">★ <%= home.rating %></span>
                     </div>
                 </div>
                 <div class="home-card-actions">
-                    <a href="/homes/<%= home.id %>" style="display: inline-block; padding: 8px 14px; color: #fff; background-color: #0287a5; border-radius: 6px; text-decoration: none;">Details</a>
+                    <a href="/homes/<%= home.id %>" class="btn-details">Details</a>
                     <%- include('../partials/favourite', { home: home }) %>
                 </div>
             </li>
             <% }) %>
         </ul>
+        <% } %>
     </div>
 </body>
 </html>

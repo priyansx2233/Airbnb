@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | Airbnb</title>
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body class="auth-page">
+    <header class="auth-header">
+        <a class="auth-brand" href="/" aria-label="Airbnb home">
+            <span style="font-size:26px;color:#ff385c;margin-right:4px;">♥</span>airbnb
+        </a>
+        <a class="auth-header-link" href="/signup">Sign up</a>
+    </header>
+
+    <main class="auth-main">
+        <div class="auth-shell">
+            <aside class="auth-aside">
+                <span class="auth-aside-kicker">WELCOME BACK</span>
+                <h2>Feel at home, wherever you go.</h2>
+                <p>Sign in to explore unique stays, manage your favourites, and book unforgettable experiences.</p>
+                <div class="auth-aside-note"><span aria-hidden="true">✦</span> Over 7 million stays worldwide</div>
+            </aside>
+
+            <section class="auth-content" aria-labelledby="auth-title">
+                <div class="auth-form-wrap">
+                    <span class="auth-kicker">WELCOME BACK</span>
+                    <h1 id="auth-title">Log in</h1>
+                    <p class="auth-subtitle">Enter your credentials to access your Airbnb account.</p>
+
+                    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+                    <div class="auth-error" role="alert">
+                        <strong>⚠️ Notice:</strong> <%= errorMessage %>
+                    </div>
+                    <% } %>
+
+                    <form class="auth-form" action="/login" method="POST">
+                        <div class="auth-field">
+                            <label for="email">Email address</label>
+                            <input id="email" name="email" type="email" autocomplete="email"
+                                value="<%= typeof oldEmail !== 'undefined' ? oldEmail : '' %>"
+                                placeholder="name@example.com" required autofocus>
+                        </div>
+                        <div class="auth-field">
+                            <label for="password">Password</label>
+                            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                        </div>
+                        <button class="auth-submit" type="submit">Log in</button>
+                    </form>
+
+                    <p class="auth-switch">Don’t have an account yet? <a href="/signup">Sign up</a></p>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
